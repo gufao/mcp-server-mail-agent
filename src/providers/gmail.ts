@@ -1,5 +1,4 @@
-import { google, gmail_v1 } from 'googleapis';
-import { OAuth2Client } from 'google-auth-library';
+import { google, gmail_v1, Auth } from 'googleapis';
 import fs from 'fs/promises';
 import { EmailProvider } from './base.js';
 import { Email, SearchOptions, SendOptions, Folder, GmailConfig } from '../types.js';
@@ -22,7 +21,7 @@ export class GmailProvider extends EmailProvider {
   async connect(): Promise<void> {
     const tokenContent = await fs.readFile(this.config.tokenPath, 'utf-8');
     const credentials = JSON.parse(tokenContent);
-    const auth = google.auth.fromJSON(credentials) as OAuth2Client;
+    const auth = google.auth.fromJSON(credentials) as Auth.OAuth2Client;
     this.gmail = google.gmail({ version: 'v1', auth });
     logger.info('Connected to Gmail');
   }
