@@ -34,7 +34,7 @@
     "@google-cloud/local-auth": "^3.0.1",
     "@microsoft/microsoft-graph-client": "^3.0.7",
     "@modelcontextprotocol/sdk": "^1.0.0",
-    "googleapis": "^144.0.0",
+    "googleapis": "178.0.0",
     "imap": "^0.8.19",
     "mailparser": "^3.6.5",
     "nodemailer": "^10.6.11",
