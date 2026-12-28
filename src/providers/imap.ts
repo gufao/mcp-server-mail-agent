@@ -1,6 +1,6 @@
 import Imap from 'imap';
 import { simpleParser, ParsedMail } from 'mailparser';
-import nodemailer from 'nodemailer';
+import nodemailer, { type Transporter } from 'nodemailer';
 import { EmailProvider } from './base.js';
 import { Email, SearchOptions, SendOptions, Folder, IMAPConfig } from '../types.js';
 
@@ -12,7 +12,7 @@ const logger = {
 export class IMAPProvider extends EmailProvider {
   readonly name = 'imap';
   private imap: Imap | null = null;
-  private transporter: nodemailer.Transporter | null = null;
+  private transporter: Transporter | null = null;
   private config: IMAPConfig;
 
   constructor(config: IMAPConfig) {
